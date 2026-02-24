@@ -1,16 +1,16 @@
-version: '3.9'
-
 services:
-  db:
-    image: postgres:16
-    container_name: dap_postgres
-    restart: unless-stopped
+  postgres:
+    image: postgres:15
+    container_name: postgres_db
     environment:
-      POSTGRES_USER: dap
-      POSTGRES_PASSWORD: dap
-      POSTGRES_DB: dap
-      POSTGRES_HOST_AUTH_METHOD: md5  # allow remote connections
+      POSTGRES_DB: mydb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
     ports:
       - "5432:5432"
     volumes:
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - pg_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  pg_data:
